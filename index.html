@@ -44,6 +44,21 @@ label{font-size:14px;color:var(--mut)}
 .cert .ov-no{top:93.5%;font-size:1.1cqw;color:#5b4a1f}
 table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ffffff22;padding:8px;text-align:left}
 .logo-img{width:52px;height:52px;object-fit:contain;border-radius:50%;display:block;margin:auto}.hero-logo{width:120px;height:120px}
+
+.dash-head{background:linear-gradient(135deg,#081630,#12294d 60%,#3a2c05);border:1px solid #f5c54288;border-radius:20px;padding:22px;text-align:center;margin-bottom:16px}
+.dash-head h2{color:var(--gold);margin:0;font-size:clamp(22px,5vw,32px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
+.stat{background:linear-gradient(160deg,#12294d,#081630);border:1px solid #f5c54266;border-radius:16px;padding:16px;text-align:center}
+.stat b{display:block;font-size:30px;color:var(--gold);line-height:1.2}
+.stat span{font-size:13px;color:var(--mut)}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.dash-card{background:var(--navy2);border:1px solid #f5c54244;border-top:4px solid var(--gold);border-radius:16px;padding:18px}
+.dash-card h3{color:var(--gold);margin-top:0}
+.dash-card .btn{margin:4px 4px 0 0}
+.progress{height:12px;background:#081630;border-radius:999px;overflow:hidden;border:1px solid #f5c54255;margin:8px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.pill{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:1px 10px;font-size:12px;margin:2px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.dash-card{padding:14px}}
 </style>
 </head>
 <body>
@@ -202,13 +217,21 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ffffff2
 <li>ကိုယ်ရေးအချက်အလက်ကို Secret Card ထဲမှာပဲ သိမ်းပါ၊ မမျှဝေပါနဲ့။</li>
 </ol></div></section>
 
-<section id="admin" class="page"><h2>Professor / Admin Dashboard (Demo)</h2>
-<div class="warn">⚠️ Demo ပုံစံပြသာ ဖြစ်ပါတယ်။ အစစ်မှာ Admin (Jain) နဲ့ Professor (Yona, Sakura) သာ ဝင်ရပြီး Learner ဝင်မရပါ။</div>
-<div class="grid">
-<div class="card"><h3>👥 User Count</h3><div id="userCount"></div></div>
-<div class="card"><h3>🗂️ Content Management</h3><p>ဘာသာရပ်/သင်ခန်းစာ/Video URL/Quiz ပြင်ဆင်ရန်။<br>Draft → Professor Review → Admin Publish</p><button class="btn" onclick="go('subjects')">သင်ခန်းစာများ စီမံရန်</button></div>
-<div class="card"><h3>📅 Appointment</h3><p>Learner က Professor Yona နဲ့ ချိန်းဆိုရန် — Admin အတည်ပြုပြီးမှ အချိန် သတ်မှတ်ပါမယ်။</p></div>
-<div class="card"><h3>🏅 Certificate ထုတ်ပေးရန်</h3><p>Professor စစ်ဆေး → Admin အတည်ပြု → Certificate ထုတ်ပေးပါမယ်။</p><button class="btn" onclick="go('library')">Certificate နမူနာ</button></div>
+<section id="admin" class="page">
+<div class="dash-head"><h2>👑 Professor / Admin Dashboard</h2>
+<p>Professor Yona · Professor Sakura · Founder/Admin Jain</p>
+<span class="pill">Draft → Professor Review → Admin Publish</span> <span class="pill">Secret Card Privacy</span></div>
+<div class="warn">⚠️ Demo Dashboard ဖြစ်ပါတယ်။ အစစ်မှာ Admin (Jain) နဲ့ Professor (Yona, Sakura) သာ ဝင်ရပြီး Learner ဝင်မရပါ။</div>
+<div class="stats" id="dashStats"></div>
+<div class="dash-grid">
+<div class="dash-card"><h3>👥 User Count</h3><div id="userCount"></div></div>
+<div class="dash-card"><h3>🗂️ Content Management</h3><p>ဘာသာရပ် ၄ ခု · Level ၄ ခု · သင်ခန်းစာ ၆၄ ခု · Sub-Chapter ၂၅၆ ခု<br>ဘာသာရပ်/သင်ခန်းစာ/Video URL/Quiz ပြင်ဆင်ရန်။</p><button class="btn gold" onclick="go('subjects')">သင်ခန်းစာများ စီမံရန်</button></div>
+<div class="dash-card"><h3>🎬 Video Upload Status</h3><div id="videoStatus"></div><button class="btn" onclick="go('subjects')">Video ကြည့်ရန်</button></div>
+<div class="dash-card"><h3>📅 Appointments</h3><p>Learner က Professor Yona နဲ့ ချိန်းဆိုရန် — Admin အတည်ပြုပြီးမှ အချိန် သတ်မှတ်ပါမယ်။<br><span class="pill">Pending: Demo</span></p></div>
+<div class="dash-card"><h3>🏅 Certificates</h3><p>Professor စစ်ဆေး → Admin အတည်ပြု → Certificate ထုတ်ပေးပါမယ်။<br>Grade A Gold · B Silver · C Bronze</p><button class="btn gold" onclick="go('library')">Certificate နမူနာ</button></div>
+<div class="dash-card"><h3>👥 Learner Groups</h3><div id="groupStatus"></div><button class="btn" onclick="go('groups')">အုပ်စုများ ကြည့်ရန်</button></div>
+<div class="dash-card"><h3>👩‍🏫 Professor Channel</h3><p>Professor Yona · Professor Sakura အတွက်သာ။<br>တာဝန်ခွဲဝေမှု၊ သင်ခန်းစာ Review၊ Animation တင်ရန်။</p><button class="btn" onclick="go('groups')">Channel ဖွင့်ရန်</button></div>
+<div class="dash-card"><h3>📝 Practical Review</h3><div id="practicalStatus"></div><button class="btn" onclick="go('quiz')">အကဲဖြတ် ကြည့်ရန်</button></div>
 </div></section>
 
 </main>
@@ -332,6 +355,14 @@ certBox.innerHTML=`
 <div class="ov ov-sig r">Jain, Founder/Admin</div>
 <div class="ov ov-no">Certificate No. LA-${codes[si]}-${lcodes[li]}-000001</div>`;}
 function renderCounts(){const u=users();
+try{const vids=Object.values(PILOT_VIDEOS||{}).reduce((a,x)=>a+Object.keys(x).length,0);
+dashStats.innerHTML=`<div class="stat"><b>${u.length}</b><span>Users (Demo)</span></div><div class="stat"><b>64</b><span>Lessons</span></div><div class="stat"><b>256</b><span>Sub-Chapters</span></div><div class="stat"><b>${vids}/128</b><span>Basic Videos</span></div>`;
+videoStatus.innerHTML=`Basic Video တင်ပြီး <b>${vids} / 128</b><div class="progress"><i style="width:${Math.round(vids/128*100)}%"></i></div><small>YouTube Unlisted · Child/Adult Track</small>`;
+const gp=JSON.parse(localStorage.getItem("la_groups")||"[]");
+groupStatus.innerHTML=`အုပ်စု စာတင်ထားမှု (Demo): <b>${gp.length}</b><br><small>၁၅ နှစ်အောက် / ၁၅ နှစ်နှင့်အထက် သီးခြား</small>`;
+const pr=JSON.parse(localStorage.getItem("la_practical")||"null");
+practicalStatus.innerHTML=pr?`✅ တင်သွင်းပြီး — Professor Review စောင့်နေပါတယ်`:`တင်သွင်းထားတာ မရှိသေးပါ (Demo)`;
+}catch(e){}
 userCount.innerHTML=`<table><tr><td>စုစုပေါင်း (Demo)</td><td>${u.length}</td></tr>
 <tr><td>Learners</td><td>${u.filter(x=>x.role==="Learner").length}</td></tr>
 <tr><td>၁၅ နှစ်အောက်</td><td>${u.filter(x=>x.track==="under15").length}</td></tr>
