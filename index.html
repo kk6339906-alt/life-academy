@@ -4,32 +4,289 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Life Academy — သင်ယူချင်သူတိုင်း အသက်အရွယ်မရွေး</title>
+<meta name="description" content="Life Academy — Communication, Problem Solving, Critical Thinking, AI Prompt & Instructions. Basic to Professional, mastery-based learning for all ages.">
 <style>
-body{font-family:system-ui,sans-serif;margin:0;background:#0b1e3a;color:#fff}
-header{padding:48px 20px;text-align:center;background:linear-gradient(135deg,#0b1e3a,#14532d)}
-h1{color:#f5c542;margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:24px;max-width:1000px;margin:auto}
-.card{background:#12294d;border:1px solid #f5c54255;border-radius:16px;padding:20px}
-.card h2{color:#f5c542;font-size:18px}
-footer{text-align:center;padding:24px;opacity:.8}
-.note{max-width:800px;margin:0 auto;padding:0 24px;line-height:1.7}
+:root{--navy:#0b1e3a;--navy2:#12294d;--gold:#f5c542;--teal:#14b8a6;--ink:#eef2ff;--mut:#aebbd6}
+*{box-sizing:border-box}body{font-family:system-ui,"Noto Sans Myanmar",sans-serif;margin:0;background:var(--navy);color:var(--ink);line-height:1.65}
+header{position:sticky;top:0;z-index:10;background:#081630f2;backdrop-filter:blur(6px);border-bottom:1px solid #f5c54244;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.logo{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--gold);background:radial-gradient(circle at 50% 35%,#1d3a6b,#081630)}
+.brand{font-weight:800;font-size:20px;color:var(--gold);margin-right:auto}.brand small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:6px}nav button,.btn{background:var(--navy2);color:var(--ink);border:1px solid #f5c54266;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
+nav button:hover,.btn:hover{background:#1d3a6b}.btn.gold{background:var(--gold);color:#081630;font-weight:700}
+main{max-width:1080px;margin:auto;padding:20px 16px 90px}
+.hero{text-align:center;padding:44px 16px;background:linear-gradient(135deg,#0b1e3a,#14532d);border-radius:20px;border:1px solid #f5c54244}
+.hero h1{color:var(--gold);margin:6px 0;font-size:clamp(28px,6vw,44px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:20px 0}
+.card{background:var(--navy2);border:1px solid #f5c54244;border-radius:16px;padding:18px}
+.card h2,.card h3{color:var(--gold);margin-top:0}
+section.page{display:none}section.page.on{display:block}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #f5c54266;background:#081630;color:var(--ink);margin:4px 0 12px;font-size:15px}
+label{font-size:14px;color:var(--mut)}
+.warn{background:#451a03;border:1px solid #f59e0b;border-radius:12px;padding:12px 16px;margin:14px 0}
+.lesson{cursor:pointer}.lesson:hover{border-color:var(--gold)}
+.badge{display:inline-block;background:#14532d;border:1px solid var(--teal);border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px}
+.video{aspect-ratio:16/9;background:#000;border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--mut);text-align:center;padding:16px;border:1px dashed #f5c54288}
+.video iframe,.video video{width:100%;height:100%;border:0;border-radius:14px}
+.cert{background:linear-gradient(160deg,#fdf6e3,#f5e6bd);color:#0b1e3a;border:6px double #b8860b;border-radius:12px;padding:28px;text-align:center}
+.cert h2{color:#0b1e3a}.medal{font-size:44px}
+footer{text-align:center;padding:24px;opacity:.85}
+.msg{background:#081630;border-radius:10px;padding:8px 12px;margin:8px 0}
+small{color:var(--mut)}a{color:var(--gold)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ffffff22;padding:8px;text-align:left}
 </style>
 </head>
 <body>
 <header>
+<div class="logo" title="Life Academy logo placeholder">LA</div>
+<div class="brand">Life Academy<small>သင်ယူချင်သူတိုင်း အသက်အရွယ်မရွေး</small></div>
+<nav>
+<button onclick="go('home')">ပင်မ</button><button onclick="go('subjects')">ဘာသာရပ်များ</button>
+<button onclick="go('quiz')">အကဲဖြတ်</button><button onclick="go('groups')">အုပ်စု</button>
+<button onclick="go('library')">စာကြည့်တိုက်</button><button onclick="go('music')">ဂီတ</button>
+<button onclick="go('guide')">လမ်းညွှန်</button><button onclick="go('admin')">Professor/Admin</button>
+<button class="btn gold" id="authBtn" onclick="go('auth')">ဝင်ရန် / စာရင်းသွင်းရန်</button>
+</nav>
+</header>
+<main>
+
+<section id="home" class="page on">
+<div class="hero"><div class="logo" style="margin:auto;width:84px;height:84px;font-size:28px">LA</div>
 <h1>Life Academy</h1>
 <p>သင်ယူချင်စိတ်ရှိသူတိုင်း အသက်အရွယ်မရွေး သင်ယူတတ်မြောက်နိုင်စေရန်</p>
-<p>Mastery is more important than finishing a lesson.</p>
-</header>
-<section class="grid">
-<div class="card"><h2>Communication Skill</h2><p>Active Listening · Clear Expression · Tone &amp; Non-Verbal · Written Communication</p></div>
-<div class="card"><h2>Problem Solving Skill</h2><p>Problem vs Symptom · Define the Problem · 5 Whys · Four-Step Solving</p></div>
-<div class="card"><h2>Critical Thinking</h2><p>Fact vs Opinion · 5W1H · Source Credibility · Assumptions</p></div>
-<div class="card"><h2>AI Prompt &amp; Instructions</h2><p>R-T-C-F Formula · Clarity · Iterative Refinement · AI Safety</p></div>
+<p><b>Mastery is more important than finishing a lesson.</b><br>သင်ခန်းစာပြီးဖို့ထက် သင်ယူတတ်မြောက်ဖို့က အဓိကပါ</p>
+<button class="btn gold" onclick="go('subjects')">စတင်သင်ယူရန်</button>
+<button class="btn" onclick="go('auth')">Learner စာရင်းသွင်းရန်</button></div>
+<div class="grid" id="homeSubjects"></div>
+<div class="card"><h3>သင်ယူမှုစနစ်</h3>
+<p>ဘာသာရပ် ၄ ခု × Level ၄ ခု (Basic → Intermediate → Advanced → Professional) × သင်ခန်းစာ ၄ ခု = <b>64 Lessons · 256 Sub-Chapters</b></p>
+<p>အကဲဖြတ် — Quiz 20% · Practical 30% · Case 20% · Project/Portfolio 20% · Oral 10%<br>
+အောင်မှတ် — Basic 60% · Intermediate 70% · Advanced 80% · Professional 85% (Grade A/B/C · ရွှေ/ငွေ/ကြေး တံဆိပ်)</p>
+<p>မအောင်ရင် Root Cause ရှာ · ပြန်သင် · မေးခွန်းအသစ်နဲ့ Retake လုပ်ရပါမယ်။</p></div>
 </section>
-<p class="note">Levels: Basic → Intermediate → Advanced → Professional · 64 Lessons · 256 Sub-Chapters.<br>
-Lesson videos: coming soon (video URL slots will be added by Professor/Admin).<br>
-Learner sign-up and full app features are in preparation.</p>
-<footer>Professor Yona · Founder/Admin Jain · Life Academy</footer>
+
+<section id="auth" class="page">
+<h2>ဝင်ရန် / စာရင်းသွင်းရန်</h2>
+<div class="warn">⚠️ <b>Demo သတိပေးချက် —</b> ဒီ Website က GitHub Pages (Static) ဖြစ်လို့ Account တွေကို ဒီ Browser ထဲမှာပဲ (localStorage) သိမ်းပါတယ်။ တခြားဖုန်း/ကွန်ပျူတာမှာ မရပါ၊ Password အစစ်အမှန် <b>မသုံးပါနဲ့</b>။ Backend Hosting ရမှ Account အစစ် ဖြစ်ပါမယ်။</div>
+<div class="grid">
+<div class="card"><h3>Learner စာရင်းသွင်းရန်</h3>
+<label>အမည် (Display Name)</label><input id="suName">
+<label>Username</label><input id="suUser">
+<label>Password (Demo — အစစ်မသုံးပါနဲ့)</label><input id="suPass" type="password">
+<label>Secret Professor Name (Password ပြန်ယူရန် လျှို့ဝှက်အမည်)</label><input id="suSecret">
+<label>Track</label><select id="suTrack"><option value="under15">အသက် ၁၅ နှစ်အောက်</option><option value="over15">အသက် ၁၅ နှစ်နှင့်အထက်</option></select>
+<label>သင်ယူလိုသော ရည်မှန်းချက် (ရွေးချယ်နိုင်)</label><input id="suGoal">
+<button class="btn gold" onclick="signup()">စာရင်းသွင်းရန်</button><p id="suMsg"></p></div>
+<div class="card"><h3>ဝင်ရန် (Login)</h3>
+<label>Username</label><input id="liUser">
+<label>Password</label><input id="liPass" type="password">
+<button class="btn gold" onclick="login()">ဝင်ရန်</button><p id="liMsg"></p>
+<hr><h3>Password မေ့သွားလား</h3>
+<label>Username</label><input id="rcUser">
+<label>Secret Professor Name</label><input id="rcSecret">
+<label>Password အသစ် (Demo)</label><input id="rcPass" type="password">
+<button class="btn" onclick="recover()">Password ပြန်သတ်မှတ်ရန်</button><p id="rcMsg"></p></div>
+</div>
+<div class="card" id="profileCard" style="display:none"><h3>ကျွန်ုပ်၏ Profile</h3><div id="profileInfo"></div>
+<h4>🔒 Secret Card (ကိုယ်ပိုင် လျှို့ဝှက်အချက်အလက်)</h4>
+<p><small>ပိုင်ရှင်တစ်ဦးတည်းသာ မြင်ရပါမယ်။ Professor/Admin အခြားသူများ မမြင်ရပါ။ (Demo — ဒီ Browser ထဲမှာပဲ သိမ်းပါတယ်)</small></p>
+<label>Password ပြန်အတည်ပြုပါ</label><input id="scPass" type="password">
+<button class="btn" onclick="openSecret()">Secret Card ဖွင့်ရန်</button>
+<div id="secretArea" style="display:none"><label>လျှို့ဝှက် မှတ်စု</label><textarea id="scNote" rows="3"></textarea>
+<button class="btn gold" onclick="saveSecret()">သိမ်းရန်</button></div>
+<p><button class="btn" onclick="logout()">ထွက်ရန် (Logout)</button></p></div>
+</section>
+
+<section id="subjects" class="page"><h2>ဘာသာရပ်များ</h2><div id="subjectList"></div></section>
+
+<section id="lesson" class="page"><button class="btn" onclick="go('subjects')">← ဘာသာရပ်များသို့</button>
+<h2 id="lessonTitle"></h2><p id="lessonMeta"></p>
+<div class="tabs" id="scTabs"></div>
+<div class="video" id="videoBox">🎬 Video နေရာ — Professor/Admin က Video URL ထည့်ပေးပါမယ်</div>
+<div class="card"><h3>Video URL ထည့်ရန် (Professor/Admin Demo)</h3>
+<label>Track</label><select id="vTrack"><option value="child">ကလေး Track</option><option value="adult">လူကြီး Track</option></select>
+<label>YouTube သို့မဟုတ် MP4 URL</label><input id="vUrl" placeholder="https://...">
+<button class="btn" onclick="saveVideo()">သိမ်းပြီး ပြရန်</button>
+<p><small>Basic Animation 128 ခုကို နောက်ပိုင်း ဒီနေရာမှာ ထည့်ပါမယ်။</small></p></div>
+<div class="card"><h3>📖 Handbook</h3><div id="handbook"></div>
+<h3>⭐ Main Points</h3><ul id="mainPoints"></ul>
+<h3>🧠 Memory Formula</h3><p id="formula" style="text-align:center;font-size:20px;color:var(--gold)"></p>
+<h3>✅ Mastery Check</h3><p id="mastery"></p>
+<p style="text-align:center">မတတ်မြောက်သေးရင်<br>Root Cause ရှာ · ပြန်သင် · မေးခွန်းအသစ်နဲ့ Retake</p>
+<button class="btn gold" onclick="go('quiz')">အကဲဖြတ် စမ်းသပ်ရန်</button></div>
+</section>
+
+<section id="quiz" class="page"><h2>အကဲဖြတ် (Assessment) — နမူနာ</h2>
+<div class="card"><h3>COM-BAS-01 Active Listening</h3>
+<p><b>Q1.</b> Active Listening ဆိုတာ ဘာလဲ။</p>
+<label><input type="radio" name="q1" value="0" style="width:auto"> ကြားဖြတ်ပြောခြင်း</label><br>
+<label><input type="radio" name="q1" value="1" style="width:auto"> အာရုံစိုက် နားထောင်ပြီး နားလည်အောင် ကြိုးစားခြင်း</label><br>
+<label><input type="radio" name="q1" value="0" style="width:auto"> ဖုန်းကြည့်ရင်း နားထောင်ခြင်း</label>
+<p><b>Q2. True/False —</b> "နားကြားခြင်းနဲ့ နားထောင်ခြင်း တူတယ်။" (အကြောင်းပြချက် ပါ ရေးပါ — ရွေးချယ်မှု ၁ မှတ် + အကြောင်းပြချက် ၂ မှတ်)</p>
+<label><input type="radio" name="q2" value="true" style="width:auto"> True</label>
+<label><input type="radio" name="q2" value="false" style="width:auto"> False</label>
+<textarea id="q2why" rows="2" placeholder="ဘာကြောင့် ဒီလိုရွေးတာလဲ ရေးပါ"></textarea>
+<p><b>Q3.</b> Memory Formula ကို ဖြည့်ပါ — နား · ______ · စောင့်</p><input id="q3">
+<button class="btn gold" onclick="checkQuiz()">အဖြေ စစ်ရန်</button><p id="quizResult"></p></div>
+<div class="card"><h3>အကဲဖြတ် အမျိုးအစားများ</h3><p>Quiz · Fill in the Blank · True/False (အကြောင်းပြချက်ပါ) · Matching · Short Answer · Practical · Case · Project/Portfolio · Oral</p></div>
+</section>
+
+<section id="groups" class="page"><h2>Learner အုပ်စုများ</h2>
+<p><small>အသက် ၁၅ နှစ်အောက် အုပ်စုနဲ့ ၁၅ နှစ်နှင့်အထက် အုပ်စု သီးခြားစီ ဖြစ်ပါတယ်။ ကိုယ်ရေးအချက်အလက် မမျှဝေပါနဲ့။ (Demo — ဒီ Browser ထဲမှာပဲ သိမ်းပါတယ်)</small></p>
+<div class="card"><label>အုပ်စု Track</label><select id="gTrack"><option value="under15">၁၅ နှစ်အောက်</option><option value="over15">၁၅ နှစ်နှင့်အထက်</option></select>
+<label>စာရေးရန်</label><textarea id="gText" rows="2"></textarea>
+<button class="btn gold" onclick="postGroup()">တင်ရန်</button><div id="groupPosts"></div></div>
+<div class="card"><h3>👩‍🏫 Professor Channel</h3><p><small>Professor များအတွက်သာ (Professor Yona · Professor Sakura) — Backend မှာ Staff သာ ဝင်ရပါမယ်။ Demo မှာ ပုံစံပြထားပါတယ်။</small></p>
+<div class="msg">Professor Yona — Intermediate သင်ခန်းစာများ ပြင်ဆင်နေပါတယ်။</div>
+<div class="msg">Professor Sakura — တာဝန်ခွဲဝေမှု စောင့်နေပါတယ်။</div></div>
+</section>
+
+<section id="library" class="page"><h2>စာကြည့်တိုက် (Library)</h2>
+<div class="grid">
+<div class="card"><h3>📚 My Lessons</h3><p>သင်ယူပြီးသော သင်ခန်းစာများ ဒီမှာ စုထားပါမယ်။</p><button class="btn" onclick="go('subjects')">သင်ခန်းစာများ ကြည့်ရန်</button></div>
+<div class="card"><h3>🗺️ Mind Maps</h3><p>သင်ခန်းစာအလိုက် Mind Map များ — Main Points ကို ပုံစံနဲ့ မှတ်မိစေရန်။</p></div>
+<div class="card"><h3>⭐ Main Points / Memory</h3><p>Memory Formula များ ပြန်ကြည့်ရန်။ ဥပမာ — နား · ကြည့် · စောင့်</p></div>
+<div class="card"><h3>🗂️ Portfolio / Evidence</h3><p>Practical, Project အထောက်အထားများ သိမ်းရန်။</p></div>
+</div>
+<div class="card"><h3>🏅 Certificate နမူနာ</h3>
+<label>Grade ရွေးရန်</label><select id="certGrade" onchange="renderCert()"><option value="A">Grade A — Distinction (ရွှေ)</option><option value="B">Grade B — Merit (ငွေ)</option><option value="C">Grade C — Mastery (ကြေး)</option></select>
+<div class="cert" id="certBox"></div></div>
+</section>
+
+<section id="music" class="page"><h2>🎵 Study Music (YouTube)</h2>
+<p><small>YouTube Official Player/Link သာ သုံးပါတယ် — Download မလုပ်ပါ။ Myanmar သီချင်းများက ၁၅ နှစ်နှင့်အထက် Track အတွက်သာ။</small></p>
+<div class="grid" id="musicList"></div></section>
+
+<section id="guide" class="page"><h2>အသုံးပြုသူ လမ်းညွှန် (User Guide)</h2>
+<div class="card"><ol>
+<li>Learner အဖြစ် စာရင်းသွင်းပါ — Secret Professor Name ကို မှတ်ထားပါ (Password ပြန်ယူရန် လိုပါတယ်)။</li>
+<li>Track ရွေးပါ — ၁၅ နှစ်အောက် / ၁၅ နှစ်နှင့်အထက်။</li>
+<li>ဘာသာရပ် → Level → သင်ခန်းစာ → Sub-Chapter ၄ ခု အစဉ်လိုက် သင်ယူပါ။</li>
+<li>Video ကြည့်ပြီး Handbook ဖတ်ပါ၊ Main Points နဲ့ Memory Formula မှတ်ပါ။</li>
+<li>အကဲဖြတ်မှာ True/False ကို အကြောင်းပြချက်ပါ ရေးပါ။</li>
+<li>မအောင်ရင် Root Cause ရှာပြီး ပြန်သင်ကာ မေးခွန်းအသစ်နဲ့ Retake လုပ်ပါ။</li>
+<li>Grade A/B/C နဲ့ ရွှေ/ငွေ/ကြေး Certificate ရပါမယ်။</li>
+<li>ကိုယ်ရေးအချက်အလက်ကို Secret Card ထဲမှာပဲ သိမ်းပါ၊ မမျှဝေပါနဲ့။</li>
+</ol></div></section>
+
+<section id="admin" class="page"><h2>Professor / Admin Dashboard (Demo)</h2>
+<div class="warn">⚠️ Demo ပုံစံပြသာ ဖြစ်ပါတယ်။ အစစ်မှာ Admin (Jain) နဲ့ Professor (Yona, Sakura) သာ ဝင်ရပြီး Learner ဝင်မရပါ။</div>
+<div class="grid">
+<div class="card"><h3>👥 User Count</h3><div id="userCount"></div></div>
+<div class="card"><h3>🗂️ Content Management</h3><p>ဘာသာရပ်/သင်ခန်းစာ/Video URL/Quiz ပြင်ဆင်ရန်။<br>Draft → Professor Review → Admin Publish</p><button class="btn" onclick="go('subjects')">သင်ခန်းစာများ စီမံရန်</button></div>
+<div class="card"><h3>📅 Appointment</h3><p>Learner က Professor Yona နဲ့ ချိန်းဆိုရန် — Admin အတည်ပြုပြီးမှ အချိန် သတ်မှတ်ပါမယ်။</p></div>
+<div class="card"><h3>🏅 Certificate ထုတ်ပေးရန်</h3><p>Professor စစ်ဆေး → Admin အတည်ပြု → Certificate ထုတ်ပေးပါမယ်။</p><button class="btn" onclick="go('library')">Certificate နမူနာ</button></div>
+</div></section>
+
+</main>
+<footer>Professor Yona · Founder/Admin Jain · Life Academy<br><small>Demo Website — Account များသည် ဒီ Browser ထဲတွင်သာ သိမ်းဆည်းပါသည်။</small></footer>
+
+<script>
+const LEVELS=["Basic","Intermediate","Advanced","Professional"];
+const SUBJECTS=[
+{name:"Communication Skill",icon:"💬",levels:[
+["Active Listening","Clear & Concise Expression","Tone & Non-Verbal Cues","Basic Written Communication"],
+["STAR Storytelling","SBI Feedback","Asking Good Questions","Meeting Communication"],
+["Negotiation: Position vs Interest","Nonviolent Communication","Presentation Storytelling","Conflict Communication"],
+["Executive Communication","Crisis Communication","Stakeholder Influence","Communication Leadership Capstone"]]},
+{name:"Problem Solving Skill",icon:"🧩",levels:[
+["Problem vs Symptom vs Cause","Define the Problem Clearly","5 Whys Fundamentals","Four-Step Problem Solving"],
+["Fishbone Diagram","Decision Matrix","PDCA Cycle","Priority Matrix"],
+["MECE Issue Tree","Systems Thinking","Risk Analysis","Experiment Design"],
+["Strategic Problem Solving","Pre-Mortem Analysis","Root Cause Leadership","Complex Case Capstone"]]},
+{name:"Critical Thinking",icon:"🔍",levels:[
+["Fact vs Opinion","5W1H Questioning","Source Credibility Check","Recognizing Assumptions"],
+["Cognitive Bias","Logical Fallacies","Evidence Evaluation","Argument Mapping"],
+["Steel-Manning","Probabilistic Thinking","Causal Reasoning","Media Literacy"],
+["Decision Under Uncertainty","AI Hallucination & Bias Auditing","Research Evaluation","Critical Thinking Capstone"]]},
+{name:"AI Prompt & Instructions",icon:"🤖",levels:[
+["R-T-C-F Formula","Clarity & Specificity","Iterative Refinement","AI Safety Basics"],
+["Few-Shot Prompting","Prompt Chaining","Structured Outputs","Role & Context Design"],
+["System Instructions","Prompt Evaluation & Testing","AI Workflow Automation","Data Privacy & Prompt Injection"],
+["AI Governance","Human-in-the-Loop","AI Product Strategy","AI Capstone"]]}];
+const MUSIC=[
+["Lo-fi Study (အသက်အရွယ်မရွေး)","https://www.youtube.com/watch?v=inmtIsvuLQ0"],
+["Piano / Focus (အသက်အရွယ်မရွေး)","https://www.youtube.com/watch?v=ENRB_h6i17U"],
+["အစားထိုး — Bunny Phyoe (၁၅+)","https://www.youtube.com/watch?v=ObeRUiKuWZc"],
+["အနားနားတိုးခဲ့ပါ — Oak Soe Khant (၁၅+)","https://www.youtube.com/watch?v=nLyOapu_l-4"],
+["Still Missing You — ZEA (၁၅+)","https://www.youtube.com/watch?v=gxD_WnCbatA"],
+["Today — Tereza (၁၅+)","https://www.youtube.com/watch?v=EBaNVjShEoU"],
+["မေ့မှာပဲ — Dennis (၁၅+)","https://www.youtube.com/watch?v=bPg5NQw0URQ"],
+["ပြော — Ella Chan (၁၅+)","https://www.youtube.com/watch?v=oj5kCACbtdo"]];
+let curLesson=null,curSC=1;
+function go(id){document.querySelectorAll("section.page").forEach(s=>s.classList.remove("on"));document.getElementById(id).classList.add("on");window.scrollTo(0,0);if(id==="admin")renderCounts();if(id==="groups")renderGroups();if(id==="auth")renderProfile();}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("homeSubjects").innerHTML=SUBJECTS.map(s=>`<div class="card"><h2>${s.icon} ${s.name}</h2><p>${s.levels[0].join(" · ")}</p><button class="btn" onclick="go('subjects')">သင်ယူရန်</button></div>`).join("");
+document.getElementById("subjectList").innerHTML=SUBJECTS.map((s,si)=>`<div class="card"><h2>${s.icon} ${s.name}</h2>`+s.levels.map((lv,li)=>`<h3>${LEVELS[li]}</h3><div class="grid">`+lv.map((t,ti)=>`<div class="card lesson" onclick="openLesson(${si},${li},${ti})"><span class="badge">${LEVELS[li]}</span><b>${esc(t)}</b><p><small>Sub-Chapter ၄ ခု · Video · Handbook · Mastery Check</small></p></div>`).join("")+"</div>").join("")+"</div>").join("");
+document.getElementById("musicList").innerHTML=MUSIC.map(m=>`<div class="card"><h3>🎵 ${esc(m[0])}</h3><a href="${m[1]}" target="_blank" rel="noopener">YouTube မှာ နားထောင်ရန် ↗</a></div>`).join("");
+function openLesson(si,li,ti){curLesson={si,li,ti,title:SUBJECTS[si].levels[li][ti]};curSC=1;renderLesson();go("lesson");}
+function lessonKey(){return "v_"+curLesson.si+"_"+curLesson.li+"_"+curLesson.ti+"_"+curSC}
+function renderLesson(){const L=curLesson;
+document.getElementById("lessonTitle").textContent=L.title;
+document.getElementById("lessonMeta").innerHTML=`<span class="badge">${SUBJECTS[L.si].name}</span><span class="badge">${LEVELS[L.li]}</span> Sub-Chapter ${curSC} / 4`;
+document.getElementById("scTabs").innerHTML=[1,2,3,4].map(n=>`<button class="btn ${n===curSC?'gold':''}" onclick="curSC=${n};renderLesson()">Sub-Chapter ${n}</button>`).join("");
+const isAL=L.title==="Active Listening";
+document.getElementById("handbook").innerHTML=isAL?
+"<p><b>Hearing (နားကြားခြင်း)</b> က အသံကို အလိုအလျောက် ကြားတာပါ။ <b>Listening (နားထောင်ခြင်း)</b> က စကား၊ ခံစားချက်နဲ့ ရည်ရွယ်ချက်ကို အာရုံစိုက် နားလည်အောင် ကြိုးစားတာပါ။ ကြားဖြတ်မပြောဘဲ ကြည့်ပြီး စောင့်နားထောင်ပါ။</p>":
+`<p>${esc(L.title)} — Sub-Chapter ${curSC} Handbook အသေးစိတ်ကို Professor က ထည့်ပေးပါမယ်။ ဇာတ်လမ်း/ဥပမာ၊ အယူအဆ ရှင်းလင်းချက်၊ လေ့ကျင့်ခန်းများ ပါဝင်ပါမယ်။</p>`;
+document.getElementById("mainPoints").innerHTML=(isAL?["ကြားဖြတ်မပြောပါနဲ့","မျက်လုံးချင်း ဆက်သွယ်ပါ","စောင့်ပြီး နားထောင်ပါ","နားလည်တာ ပြန်ပြောပြပါ"]:[L.title+" အဓိက အယူအဆ","ဥပမာနဲ့ လေ့ကျင့်ပါ","အမှား သတိထားပါ","ကိုယ့်စကားနဲ့ ပြန်ရှင်းပြပါ"]).map(p=>`<li>⭐ ${esc(p)}</li>`).join("");
+document.getElementById("formula").textContent=isAL?"နား · ကြည့် · စောင့်":"သင် · လေ့ကျင့် · တတ်မြောက်";
+document.getElementById("mastery").textContent=isAL?"၂ မိနစ် ကြားဖြတ်မပြောဘဲ နားထောင်ပြီး အဓိကအချက် ၈၀% ပြန်ပြောနိုင်ရင် တတ်မြောက်ပါပြီ။":"ကိုယ့်စကားနဲ့ ရှင်းပြနိုင်ပြီး လက်တွေ့ သုံးနိုင်ရင် တတ်မြောက်ပါပြီ။";
+showVideo();}
+function showVideo(){const box=document.getElementById("videoBox");const saved=JSON.parse(localStorage.getItem(lessonKey())||"{}");
+const url=saved.adult||saved.child;
+if(!url){box.innerHTML="🎬 Video နေရာ — Professor/Admin က Video URL ထည့်ပေးပါမယ်<br><small>ကလေး Track / လူကြီး Track သီးခြား Video ရှိပါမယ်</small>";return;}
+const yt=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
+box.innerHTML=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" allowfullscreen title="Lesson video"></iframe>`:`<video controls src="${esc(url)}"></video>`;}
+function saveVideo(){const t=document.getElementById("vTrack").value,u=document.getElementById("vUrl").value.trim();if(!u)return;
+const saved=JSON.parse(localStorage.getItem(lessonKey())||"{}");saved[t]=u;localStorage.setItem(lessonKey(),JSON.stringify(saved));showVideo();}
+function users(){return JSON.parse(localStorage.getItem("la_users")||"[]")}
+function saveUsers(u){localStorage.setItem("la_users",JSON.stringify(u))}
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return "d"+h}
+function signup(){const name=suName.value.trim(),user=suUser.value.trim(),pass=suPass.value,secret=suSecret.value.trim();
+if(!name||!user||!pass||!secret){suMsg.textContent="အချက်အလက် အကုန် ဖြည့်ပါ။";return}
+const u=users();if(u.find(x=>x.user===user)){suMsg.textContent="Username ရှိပြီးသားပါ။";return}
+if(u.find(x=>x.secretHash===hash(secret.toLowerCase()))){suMsg.textContent="Secret Professor Name ရှိပြီးသားပါ၊ အသစ်ရွေးပါ။";return}
+u.push({name,user,passHash:hash(pass),secretHash:hash(secret.toLowerCase()),track:suTrack.value,goal:suGoal.value.trim(),role:"Learner"});
+saveUsers(u);localStorage.setItem("la_session",user);suMsg.textContent="စာရင်းသွင်းပြီး ဝင်ပြီးပါပြီ။ (Demo)";renderProfile();}
+function login(){const u=users().find(x=>x.user===liUser.value.trim()&&x.passHash===hash(liPass.value));
+if(!u){liMsg.textContent="Username သို့မဟုတ် Password မှားနေပါတယ်။";return}
+localStorage.setItem("la_session",u.user);liMsg.textContent="ဝင်ပြီးပါပြီ၊ "+u.name+"။";renderProfile();}
+function recover(){const u=users();const x=u.find(x=>x.user===rcUser.value.trim()&&x.secretHash===hash(rcSecret.value.trim().toLowerCase()));
+if(!x||!rcPass.value){rcMsg.textContent="Username + Secret Professor Name မှန်အောင် ဖြည့်ပါ။";return}
+x.passHash=hash(rcPass.value);saveUsers(u);rcMsg.textContent="Password ပြန်သတ်မှတ်ပြီးပါပြီ။ (Demo)";}
+function me(){return users().find(x=>x.user===localStorage.getItem("la_session"))}
+function renderProfile(){const m=me();profileCard.style.display=m?"block":"none";
+authBtn.textContent=m?("👤 "+m.name):"ဝင်ရန် / စာရင်းသွင်းရန်";
+if(m)profileInfo.innerHTML=`<p><b>${esc(m.name)}</b> · ${esc(m.role)} · Track: ${m.track==="under15"?"၁၅ နှစ်အောက်":"၁၅ နှစ်နှင့်အထက်"}${m.goal?" · ရည်မှန်းချက်: "+esc(m.goal):""}</p>`;}
+function openSecret(){const m=me();if(!m||m.passHash!==hash(scPass.value)){alert("Password မှားနေပါတယ်။");return}
+secretArea.style.display="block";scNote.value=localStorage.getItem("la_secret_"+m.user)||"";}
+function saveSecret(){const m=me();if(m){localStorage.setItem("la_secret_"+m.user,scNote.value);alert("Secret Card သိမ်းပြီးပါပြီ။");}}
+function logout(){localStorage.removeItem("la_session");renderProfile();}
+function checkQuiz(){let score=0;const q1=document.querySelector('input[name=q1]:checked');
+if(q1&&q1.value==="1")score+=1;const q2=document.querySelector('input[name=q2]:checked');
+if(q2&&q2.value==="false")score+=1;if(q2why.value.trim().length>=10)score+=2;
+if(q3.value.trim()==="ကြည့်")score+=1;
+quizResult.innerHTML=`အမှတ် <b>${score} / 5</b> — `+(score>=3?"ကောင်းပါတယ်၊ ဆက်လေ့ကျင့်ပါ။":"Root Cause ရှာပြီး ပြန်သင်၊ မေးခွန်းအသစ်နဲ့ Retake လုပ်ပါ။");}
+function postGroup(){const t=gText.value.trim();if(!t)return;const m=me();
+const posts=JSON.parse(localStorage.getItem("la_groups")||"[]");
+posts.unshift({track:gTrack.value,name:m?m.name:"ဧည့်သည်",text:t});localStorage.setItem("la_groups",JSON.stringify(posts));gText.value="";renderGroups();}
+function renderGroups(){const posts=JSON.parse(localStorage.getItem("la_groups")||"[]");
+groupPosts.innerHTML=posts.length?posts.map(p=>`<div class="msg"><b>${esc(p.name)}</b> <span class="badge">${p.track==="under15"?"၁၅ နှစ်အောက်":"၁၅ နှစ်နှင့်အထက်"}</span><br>${esc(p.text)}</div>`).join(""):"<p><small>စာများ မရှိသေးပါ။</small></p>";}
+function renderCert(){const g=certGrade.value;const m=me();
+const medal=g==="A"?"🥇":g==="B"?"🥈":"🥉";const tier=g==="A"?"Distinction":g==="B"?"Merit":"Mastery";
+certBox.innerHTML=`<div class="logo" style="margin:auto">LA</div><h2>Certificate of ${tier}</h2>
+<p>Life Academy မှ ဂုဏ်ပြုအပ်ပါသည်</p><h2>${esc(m?m.name:"Learner အမည်")}</h2>
+<p>Communication — Basic Level</p><div class="medal">${medal}</div><p><b>Grade ${g}</b></p>
+<p><small>Certificate No. LA-COM-BAS-000001 · နမူနာသာ ဖြစ်ပါတယ်</small></p>
+<p>Professor Yona (Head of Professor) &nbsp;·&nbsp; Jain (Founder/Admin)</p>`;}
+function renderCounts(){const u=users();
+userCount.innerHTML=`<table><tr><td>စုစုပေါင်း (Demo)</td><td>${u.length}</td></tr>
+<tr><td>Learners</td><td>${u.filter(x=>x.role==="Learner").length}</td></tr>
+<tr><td>၁၅ နှစ်အောက်</td><td>${u.filter(x=>x.track==="under15").length}</td></tr>
+<tr><td>၁၅ နှစ်နှင့်အထက်</td><td>${u.filter(x=>x.track==="over15").length}</td></tr>
+<tr><td>Professors</td><td>Yona · Sakura (Backend မှာ)</td></tr><tr><td>Admin</td><td>Jain</td></tr></table>`;}
+renderProfile();renderCert();
+</script>
 </body>
 </html>
