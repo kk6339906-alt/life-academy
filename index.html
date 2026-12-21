@@ -59,6 +59,11 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ffffff2
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold))}
 .pill{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:1px 10px;font-size:12px;margin:2px}
 @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.dash-card{padding:14px}}
+
+/* Lesson: sticky video, handbook scrolls below */
+#lesson .video{position:sticky;top:68px;z-index:9;background:#000;box-shadow:0 10px 28px #000a;margin:12px 0}
+#lesson .card{scroll-margin-top:calc(68px + 56.25vw)}
+@media(max-width:700px){#lesson .video{top:104px;max-height:42vh;margin:8px auto;width:min(100%,calc(42vh*16/9))}}
 </style>
 </head>
 <body>
