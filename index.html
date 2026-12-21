@@ -112,12 +112,13 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ffffff2
 <section id="lesson" class="page"><button class="btn" onclick="go('subjects')">← ဘာသာရပ်များသို့</button>
 <h2 id="lessonTitle"></h2><p id="lessonMeta"></p>
 <div class="tabs" id="scTabs"></div>
+<div class="tabs"><button class="btn" id="trkChild" onclick="setTrack('child')">ကလေး Track</button><button class="btn" id="trkAdult" onclick="setTrack('adult')">လူကြီး Track</button></div>
 <div class="video" id="videoBox">🎬 Video နေရာ — Professor/Admin က Video URL ထည့်ပေးပါမယ်</div>
 <div class="card"><h3>Video URL ထည့်ရန် (Professor/Admin Demo)</h3>
 <label>Track</label><select id="vTrack"><option value="child">ကလေး Track</option><option value="adult">လူကြီး Track</option></select>
 <label>YouTube သို့မဟုတ် MP4 URL</label><input id="vUrl" placeholder="https://...">
 <button class="btn" onclick="saveVideo()">သိမ်းပြီး ပြရန်</button>
-<p><small>Basic Animation 128 ခုကို နောက်ပိုင်း ဒီနေရာမှာ ထည့်ပါမယ်။</small></p></div>
+<p><small>Basic Animation 128 ခု (ကလေး/လူကြီး Track) ချိတ်ဆက်ရန် အသင့်ပြင်ထားပြီး Video Hosting URL ထည့်ရုံပါပဲ။</small></p></div>
 <div class="card"><h3>📖 Handbook</h3><div id="handbook"></div>
 <h3>⭐ Main Points</h3><ul id="mainPoints"></ul>
 <h3>🧠 Memory Formula</h3><p id="formula" style="text-align:center;font-size:20px;color:var(--gold)"></p>
@@ -265,11 +266,17 @@ document.getElementById("mainPoints").innerHTML=(isAL?["ကြားဖြတ်
 document.getElementById("formula").textContent=isAL?"နား · ကြည့် · စောင့်":"သင် · လေ့ကျင့် · တတ်မြောက်";
 document.getElementById("mastery").textContent=isAL?"၂ မိနစ် ကြားဖြတ်မပြောဘဲ နားထောင်ပြီး အဓိကအချက် ၈၀% ပြန်ပြောနိုင်ရင် တတ်မြောက်ပါပြီ။":"ကိုယ့်စကားနဲ့ ရှင်းပြနိုင်ပြီး လက်တွေ့ သုံးနိုင်ရင် တတ်မြောက်ပါပြီ။";
 showVideo();}
+const VIDEO_BASE="";/* Basic video hosting base URL, e.g. GitHub Release / R2 / Drive direct. File: COM-BAS-01-SC1-adult.mp4 */
+const SUBJ_CODES=["COM","PS","CT","AI"];let curTrack="adult";
+function setTrack(t){curTrack=t;showVideo();}
+function basicVideoFile(){return SUBJ_CODES[curLesson.si]+"-BAS-0"+(curLesson.ti+1)+"-SC"+curSC+"-"+curTrack+".mp4"}
 function showVideo(){const box=document.getElementById("videoBox");const saved=JSON.parse(localStorage.getItem(lessonKey())||"{}");
-const url=saved.adult||saved.child;
-if(!url){box.innerHTML="🎬 Video နေရာ — Professor/Admin က Video URL ထည့်ပေးပါမယ်<br><small>ကလေး Track / လူကြီး Track သီးခြား Video ရှိပါမယ်</small>";return;}
+document.getElementById("trkChild").className="btn"+(curTrack==="child"?" gold":"");
+document.getElementById("trkAdult").className="btn"+(curTrack==="adult"?" gold":"");
+const url=saved[curTrack]||((curLesson.li===0&&VIDEO_BASE)?VIDEO_BASE+basicVideoFile():"");
+if(!url){box.innerHTML="🎬 Basic Video အသင့်ရှိပြီး Hosting URL ချိတ်ဆက်ရန် စောင့်နေပါတယ်<br><small>"+(curLesson.li===0?basicVideoFile():"")+"</small>";return;}
 const yt=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
-box.innerHTML=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" allowfullscreen title="Lesson video"></iframe>`:`<video controls src="${esc(url)}"></video>`;}
+box.innerHTML=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" allowfullscreen title="Lesson video"></iframe>`:`<video controls playsinline preload="metadata" src="${esc(url)}"></video>`;}
 function saveVideo(){const t=document.getElementById("vTrack").value,u=document.getElementById("vUrl").value.trim();if(!u)return;
 const saved=JSON.parse(localStorage.getItem(lessonKey())||"{}");saved[t]=u;localStorage.setItem(lessonKey(),JSON.stringify(saved));showVideo();}
 function users(){return JSON.parse(localStorage.getItem("la_users")||"[]")}
