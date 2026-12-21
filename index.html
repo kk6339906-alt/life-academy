@@ -267,16 +267,18 @@ document.getElementById("formula").textContent=isAL?"နား · ကြည့�
 document.getElementById("mastery").textContent=isAL?"၂ မိနစ် ကြားဖြတ်မပြောဘဲ နားထောင်ပြီး အဓိကအချက် ၈၀% ပြန်ပြောနိုင်ရင် တတ်မြောက်ပါပြီ။":"ကိုယ့်စကားနဲ့ ရှင်းပြနိုင်ပြီး လက်တွေ့ သုံးနိုင်ရင် တတ်မြောက်ပါပြီ။";
 showVideo();}
 const VIDEO_BASE="";/* Basic video hosting base URL, e.g. GitHub Release / R2 / Drive direct. File: COM-BAS-01-SC1-adult.mp4 */
+const PILOT_VIDEOS={"0_0_0_1":{child:"https://youtu.be/3TN8CVNrarQ",adult:"https://youtu.be/gXnASkxshhQ"}};/* COM-BAS-01 SC1 pilot, Unlisted, official YouTube player */
 const SUBJ_CODES=["COM","PS","CT","AI"];let curTrack="adult";
 function setTrack(t){curTrack=t;showVideo();}
 function basicVideoFile(){return SUBJ_CODES[curLesson.si]+"-BAS-0"+(curLesson.ti+1)+"-SC"+curSC+"-"+curTrack+".mp4"}
 function showVideo(){const box=document.getElementById("videoBox");const saved=JSON.parse(localStorage.getItem(lessonKey())||"{}");
 document.getElementById("trkChild").className="btn"+(curTrack==="child"?" gold":"");
 document.getElementById("trkAdult").className="btn"+(curTrack==="adult"?" gold":"");
-const url=saved[curTrack]||((curLesson.li===0&&VIDEO_BASE)?VIDEO_BASE+basicVideoFile():"");
+const pilot=(PILOT_VIDEOS[curLesson.si+"_"+curLesson.li+"_"+curLesson.ti+"_"+curSC]||{})[curTrack];
+const url=saved[curTrack]||pilot||((curLesson.li===0&&VIDEO_BASE)?VIDEO_BASE+basicVideoFile():"");
 if(!url){box.innerHTML="🎬 Basic Video အသင့်ရှိပြီး Hosting URL ချိတ်ဆက်ရန် စောင့်နေပါတယ်<br><small>"+(curLesson.li===0?basicVideoFile():"")+"</small>";return;}
 const yt=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
-box.innerHTML=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" allowfullscreen title="Lesson video"></iframe>`:`<video controls playsinline preload="metadata" src="${esc(url)}"></video>`;}
+box.innerHTML=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0" title="Life Academy lesson video (${curTrack} track)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<video controls playsinline preload="metadata" src="${esc(url)}"></video>`;}
 function saveVideo(){const t=document.getElementById("vTrack").value,u=document.getElementById("vUrl").value.trim();if(!u)return;
 const saved=JSON.parse(localStorage.getItem(lessonKey())||"{}");saved[t]=u;localStorage.setItem(lessonKey(),JSON.stringify(saved));showVideo();}
 function users(){return JSON.parse(localStorage.getItem("la_users")||"[]")}
