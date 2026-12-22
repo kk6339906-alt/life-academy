@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kk6339906-alt.github.io/life-academy/sitemap.xml
