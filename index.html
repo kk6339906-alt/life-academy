@@ -385,7 +385,7 @@ const pilot=(PILOT_VIDEOS[curLesson.si+"_"+curLesson.li+"_"+curLesson.ti+"_"+cur
 const url=saved[curTrack]||pilot||((curLesson.li===0&&VIDEO_BASE)?VIDEO_BASE+basicVideoFile():"");
 if(!url){box.innerHTML="🎬 Basic Video အသင့်ရှိပြီး Hosting URL ချိတ်ဆက်ရန် စောင့်နေပါတယ်<br><small>"+(curLesson.li===0?basicVideoFile():"")+"</small>";return;}
 const yt=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
-box.innerHTML=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0" title="Life Academy lesson video (${curTrack} track)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<video controls playsinline preload="metadata" src="${esc(url)}"></video>`;}
+box.innerHTML=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0&cc_load_policy=0&iv_load_policy=3" title="Life Academy lesson video (${curTrack} track)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<video controls playsinline preload="metadata" src="${esc(url)}"></video>`;}
 function saveVideo(){const t=document.getElementById("vTrack").value,u=document.getElementById("vUrl").value.trim();if(!u)return;
 const saved=JSON.parse(localStorage.getItem(lessonKey())||"{}");saved[t]=u;localStorage.setItem(lessonKey(),JSON.stringify(saved));showVideo();}
 function users(){return JSON.parse(localStorage.getItem("la_users")||"[]")}
